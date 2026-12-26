@@ -1,0 +1,81 @@
+[gd_scene format=3 uid="uid://bydcrhiowh6qj"]
+
+[ext_resource type="Script" uid="uid://b3q73hw52072v" path="res://src/Player.cs" id="1_ucweq"]
+[ext_resource type="PackedScene" uid="uid://puhpf25eouh0" path="res://scenes/system/StateMachine.tscn" id="2_08t41"]
+[ext_resource type="Script" uid="uid://bvh5jl0ospmi4" path="res://src/player/Walk.cs" id="3_1ie0h"]
+[ext_resource type="Script" uid="uid://ulyxtt76qe3g" path="res://src/player/Idle.cs" id="3_5u6hq"]
+
+[sub_resource type="Animation" id="Animation_42nxq"]
+resource_name = "HeadBop"
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_5u6hq"]
+_data = {
+&"HeadBop": SubResource("Animation_42nxq")
+}
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_5u6hq"]
+metallic = 1.0
+metallic_specular = 0.53
+roughness = 0.65
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_42nxq"]
+material = SubResource("StandardMaterial3D_5u6hq")
+radius = 0.3
+height = 1.6
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_vcg8s"]
+radius = 0.3
+height = 1.6
+
+[node name="Player" type="CharacterBody3D" unique_id=373501112 node_paths=PackedStringArray("FPCamera", "PlayerStateMachine", "FPCamDebug", "StateDebug")]
+script = ExtResource("1_ucweq")
+FPCamera = NodePath("FPCamera")
+PlayerStateMachine = NodePath("StateMachine")
+FPCamDebug = NodePath("DebugUI/GridContainer/VBoxContainer/FPCamDebug")
+StateDebug = NodePath("DebugUI/GridContainer/VBoxContainer/StateDebug")
+
+[node name="FPCamera" type="Camera3D" parent="." unique_id=1222131414]
+transform = Transform3D(1, 0, 0, 0, 0.8995893, -0.43673664, 0, 0.43673664, 0.8995893, 0, 0.57992136, -0.2782171)
+fov = 60.0
+
+[node name="FPCameraAnimation" type="AnimationPlayer" parent="FPCamera" unique_id=2064353960]
+libraries/ = SubResource("AnimationLibrary_5u6hq")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1642896776]
+transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0, 5.9604645e-08, 7.450581e-09)
+mesh = SubResource("CapsuleMesh_42nxq")
+
+[node name="Collider" type="CollisionShape3D" parent="." unique_id=355859854]
+shape = SubResource("CapsuleShape3D_vcg8s")
+
+[node name="DebugUI" type="CanvasLayer" parent="." unique_id=1391763322]
+
+[node name="GridContainer" type="GridContainer" parent="DebugUI" unique_id=1129995536]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+columns = 8
+
+[node name="VBoxContainer" type="VBoxContainer" parent="DebugUI/GridContainer" unique_id=1893428687]
+layout_mode = 2
+
+[node name="FPCamDebug" type="Label" parent="DebugUI/GridContainer/VBoxContainer" unique_id=1120827906]
+layout_mode = 2
+
+[node name="StateDebug" type="Label" parent="DebugUI/GridContainer/VBoxContainer" unique_id=831965595]
+layout_mode = 2
+
+[node name="StateMachine" parent="." unique_id=2068737146 node_paths=PackedStringArray("InitialState") instance=ExtResource("2_08t41")]
+InitialState = NodePath("Idle")
+
+[node name="Idle" type="Node" parent="StateMachine" unique_id=55955061 node_paths=PackedStringArray("player", "machine")]
+script = ExtResource("3_5u6hq")
+player = NodePath("../..")
+machine = NodePath("..")
+
+[node name="Walk" type="Node" parent="StateMachine" unique_id=708862986 node_paths=PackedStringArray("player", "machine")]
+script = ExtResource("3_1ie0h")
+player = NodePath("../..")
+machine = NodePath("..")

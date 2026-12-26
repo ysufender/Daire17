@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://bmcswmxu81g6x"]
+
+[ext_resource type="Script" uid="uid://cppcwflhroem7" path="res://src/system/State.cs" id="1_dbcau"]
+
+[node name="State" type="Node" unique_id=826591382]
+script = ExtResource("1_dbcau")
