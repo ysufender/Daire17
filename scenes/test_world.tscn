@@ -30,6 +30,8 @@ size = Vector3(1, 1, 0.98779297)
 
 [sub_resource type="BoxMesh" id="BoxMesh_amxg5"]
 
+[sub_resource type="PrismMesh" id="PrismMesh_kyfjp"]
+
 [node name="TestWorld" type="Node3D" unique_id=870102895]
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=530698426]
@@ -40,6 +42,8 @@ transform = Transform3D(0.8660254, 0.3535534, -0.3535534, 0, 0.7071068, 0.707106
 shadow_enabled = true
 
 [node name="Ground" type="StaticBody3D" parent="." unique_id=527204206]
+collision_layer = 4
+collision_mask = 7
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Ground" unique_id=1768440521]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.38078785, 0, -0.11500621)
@@ -54,6 +58,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7334617, 0)
 
 [node name="Obstacle" type="StaticBody3D" parent="." unique_id=1633172028]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.6611185, 0.46881396, 0)
+collision_layer = 4
+collision_mask = 7
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Obstacle" unique_id=2130661937]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.0061035156)
@@ -64,6 +70,8 @@ mesh = SubResource("BoxMesh_amxg5")
 
 [node name="Obstacle2" type="StaticBody3D" parent="." unique_id=191305611]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.7597277, 0.47874504, 0.52924323)
+collision_layer = 4
+collision_mask = 7
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Obstacle2" unique_id=1742937894]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.0061035156)
@@ -71,3 +79,15 @@ shape = SubResource("BoxShape3D_kyfjp")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Obstacle2" unique_id=1679835562]
 mesh = SubResource("BoxMesh_amxg5")
+
+[node name="Obstacle3" type="StaticBody3D" parent="." unique_id=1815287318]
+transform = Transform3D(5.354999, 0, 0, 0, 4.252804, 3.2541783, 0, -3.2541783, 4.252804, 0.75880504, 3.5730593, 6.3432207)
+collision_layer = 4
+collision_mask = 7
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Obstacle3" unique_id=667089923]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.0061035156)
+shape = SubResource("BoxShape3D_kyfjp")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Obstacle3" unique_id=146488892]
+mesh = SubResource("PrismMesh_kyfjp")

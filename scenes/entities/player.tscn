@@ -2,15 +2,46 @@
 
 [ext_resource type="Script" uid="uid://b3q73hw52072v" path="res://src/Player.cs" id="1_ucweq"]
 [ext_resource type="PackedScene" uid="uid://puhpf25eouh0" path="res://scenes/system/StateMachine.tscn" id="2_08t41"]
+[ext_resource type="Texture2D" uid="uid://d0hnlmuhbse5y" path="res://res/crosshair.png" id="2_ss7kx"]
 [ext_resource type="Script" uid="uid://bvh5jl0ospmi4" path="res://src/player/Walk.cs" id="3_1ie0h"]
 [ext_resource type="Script" uid="uid://ulyxtt76qe3g" path="res://src/player/Idle.cs" id="3_5u6hq"]
+[ext_resource type="Script" uid="uid://cgcjfh84bbrb2" path="res://src/player/Jump.cs" id="5_5u6hq"]
+[ext_resource type="Script" uid="uid://duljpvv007x74" path="res://src/player/Fall.cs" id="6_d4qa6"]
 
 [sub_resource type="Animation" id="Animation_42nxq"]
 resource_name = "HeadBop"
+length = 1.3333367362055928
+loop_mode = 1
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:rotation:z")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(0, 2, 2, 2, 2),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0, 0.026201988, -0.05308962, -0.004366998, 0, 0, 0, -0.055550005, 0.004366998, 0, 0, -0.02617994, -0.05555, 0.004363323, 0, 0, 0, -0.055572778, -0.004363323, 0, 0),
+"times": PackedFloat32Array(0.014762304, 0.33330002, 0.66660005, 0.99990004, 1.3333367)
+}
+
+[sub_resource type="Animation" id="Animation_d4qa6"]
+length = 0.001
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:rotation:z")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(0.026201988, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_5u6hq"]
 _data = {
-&"HeadBop": SubResource("Animation_42nxq")
+&"HeadBop": SubResource("Animation_42nxq"),
+&"RESET": SubResource("Animation_d4qa6")
 }
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_5u6hq"]
@@ -27,19 +58,33 @@ height = 1.6
 radius = 0.3
 height = 1.6
 
-[node name="Player" type="CharacterBody3D" unique_id=373501112 node_paths=PackedStringArray("FPCamera", "PlayerStateMachine", "FPCamDebug", "StateDebug")]
+[node name="Player" type="CharacterBody3D" unique_id=373501112 node_paths=PackedStringArray("FPCamera", "PlayerStateMachine", "AimCast", "AimMarker", "FPCamDebug", "StateDebug", "VelocityDebug")]
+collision_mask = 6
 script = ExtResource("1_ucweq")
 FPCamera = NodePath("FPCamera")
 PlayerStateMachine = NodePath("StateMachine")
+AimCast = NodePath("FPCamera/LookingDirection")
+AimMarker = NodePath("FPCamera/LookingDirection/Sprite3D")
 FPCamDebug = NodePath("DebugUI/GridContainer/VBoxContainer/FPCamDebug")
 StateDebug = NodePath("DebugUI/GridContainer/VBoxContainer/StateDebug")
+VelocityDebug = NodePath("DebugUI/GridContainer/VBoxContainer/VelocityDebug")
 
 [node name="FPCamera" type="Camera3D" parent="." unique_id=1222131414]
-transform = Transform3D(1, 0, 0, 0, 0.8995893, -0.43673664, 0, 0.43673664, 0.8995893, 0, 0.57992136, -0.2782171)
+transform = Transform3D(0.99965674, -0.026198989, 0, 0.026158873, 0.9981261, -0.055317998, 0.0014492756, 0.05529901, 0.9984688, 0, 0.57992136, -0.2782171)
 fov = 60.0
 
 [node name="FPCameraAnimation" type="AnimationPlayer" parent="FPCamera" unique_id=2064353960]
 libraries/ = SubResource("AnimationLibrary_5u6hq")
+
+[node name="LookingDirection" type="RayCast3D" parent="FPCamera" unique_id=2090866359]
+target_position = Vector3(0, 0, -1)
+collision_mask = 2
+collide_with_areas = true
+
+[node name="Sprite3D" type="Sprite3D" parent="FPCamera/LookingDirection" unique_id=704304679]
+transform = Transform3D(0.06, 0, 0, 0, 0.06, 0, 0, 0, 0.06, 0.0015979223, 0.005411446, -1.0040747)
+billboard = 1
+texture = ExtResource("2_ss7kx")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1642896776]
 transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0, 5.9604645e-08, 7.450581e-09)
@@ -47,6 +92,8 @@ mesh = SubResource("CapsuleMesh_42nxq")
 
 [node name="Collider" type="CollisionShape3D" parent="." unique_id=355859854]
 shape = SubResource("CapsuleShape3D_vcg8s")
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=400096214]
 
 [node name="DebugUI" type="CanvasLayer" parent="." unique_id=1391763322]
 
@@ -67,6 +114,9 @@ layout_mode = 2
 [node name="StateDebug" type="Label" parent="DebugUI/GridContainer/VBoxContainer" unique_id=831965595]
 layout_mode = 2
 
+[node name="VelocityDebug" type="Label" parent="DebugUI/GridContainer/VBoxContainer" unique_id=1373668834]
+layout_mode = 2
+
 [node name="StateMachine" parent="." unique_id=2068737146 node_paths=PackedStringArray("InitialState") instance=ExtResource("2_08t41")]
 InitialState = NodePath("Idle")
 
@@ -75,7 +125,18 @@ script = ExtResource("3_5u6hq")
 player = NodePath("../..")
 machine = NodePath("..")
 
-[node name="Walk" type="Node" parent="StateMachine" unique_id=708862986 node_paths=PackedStringArray("player", "machine")]
+[node name="Walk" type="Node" parent="StateMachine" unique_id=708862986 node_paths=PackedStringArray("player", "machine", "CameraAnimation")]
 script = ExtResource("3_1ie0h")
+player = NodePath("../..")
+machine = NodePath("..")
+CameraAnimation = NodePath("../../FPCamera/FPCameraAnimation")
+
+[node name="Jump" type="Node" parent="StateMachine" unique_id=39853715 node_paths=PackedStringArray("player", "machine")]
+script = ExtResource("5_5u6hq")
+player = NodePath("../..")
+machine = NodePath("..")
+
+[node name="Fall" type="Node" parent="StateMachine" unique_id=911952337 node_paths=PackedStringArray("player", "machine")]
+script = ExtResource("6_d4qa6")
 player = NodePath("../..")
 machine = NodePath("..")

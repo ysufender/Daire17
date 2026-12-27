@@ -3,7 +3,8 @@ using System;
 
 public partial class Jump : Node, IState
 {
-	[Export] public float JumpVelocity = 4.5f;
+	[Export] private float AirSpeed     = 2.5f;
+	[Export] private float JumpVelocity = 4.5f;
 
 	[Export] private Player player;
 	[Export] private StateMachine machine;
@@ -16,14 +17,21 @@ public partial class Jump : Node, IState
 
 	public void UpdateStatePhysics(double delta) {
 		var velocity = this.player.Velocity;
-
 		velocity += this.player.GetGravity() * (float)delta;
-		this.player.Velocity = velocity;
 
-		GD.Print($"Velocity: {this.player.Velocity}");
-		if (this.player.Velocity.Y < 0 && this.player.IsOnFloor()) {
-			this.machine.ChangeStateTo("Idle");
+		if (this.player.Velocity.Y < 0) {
+			this.machine.ChangeStateTo("Fall");
 		}
+
+		Vector2 inputDir = Input.GetVector("left", "right", "up", "down");
+		Vector3 direction = (this.player.Transform.Basis * new Vector3(inputDir.X, 0, inputDir.Y)).Normalized();
+		if (direction != Vector3.Zero) {
+			velocity.X = direction.X * AirSpeed;
+			velocity.Z = direction.Z * AirSpeed;
+		}
+
+		this.player.Velocity = velocity;
+		this.player.MoveAndSlide();
 	}
 	
 	public void InputState(InputEvent @event) {}

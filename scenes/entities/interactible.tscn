@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://1xsmav4bcht7"]
+
+[ext_resource type="Script" uid="uid://li86yh3jr5p8" path="res://src/system/Interactible.cs" id="1_6vwqj"]
+[ext_resource type="ArrayMesh" uid="uid://c8s0oxgawe2a8" path="res://res/test_obj.obj" id="1_ap2vk"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_6jpc7"]
+radius = 0.396
+height = 1.267
+
+[node name="Interactible" type="Node3D" unique_id=657050804]
+script = ExtResource("1_6vwqj")
+
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=1361756130]
+mesh = ExtResource("1_ap2vk")
+
+[node name="Body" type="RigidBody3D" parent="." unique_id=202374223]
+collision_layer = 2
+collision_mask = 7
+
+[node name="Collider" type="CollisionShape3D" parent="Body" unique_id=210054109]
+shape = SubResource("CapsuleShape3D_6jpc7")

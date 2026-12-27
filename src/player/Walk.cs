@@ -1,12 +1,12 @@
 using Godot;
 using System;
 
-public partial class Walk : Node, IState
-{
+public partial class Walk : Node, IState {
 	[Export] public float Speed = 5.0f;
 
 	[Export] private Player player;
 	[Export] private StateMachine machine;
+    [Export] private AnimationPlayer CameraAnimation;
 
 	public void UpdateStatePhysics(double delta) {
 		Vector3 velocity = this.player.Velocity;
@@ -21,6 +21,10 @@ public partial class Walk : Node, IState
 			this.machine.ChangeStateTo("Idle");
 		}
 
+		if (!this.player.IsOnFloor()) {
+			this.machine.ChangeStateTo("Fall");
+		}
+
 		this.player.Velocity = velocity;
 		this.player.MoveAndSlide();
 	}
@@ -32,7 +36,13 @@ public partial class Walk : Node, IState
 		}
 	}
 	
+	public void EnterState(Option<object> msg) {
+        this.CameraAnimation.Play("HeadBop", -1f, 1.5f);
+    }
+
+	public void ExitState(Option<object> msg) {
+        this.CameraAnimation.Stop();
+    }
+
 	public void UpdateState(double delta) {}
-	public void ExitState(Option<object> msg) {}
-	public void EnterState(Option<object> msg) {}
 }

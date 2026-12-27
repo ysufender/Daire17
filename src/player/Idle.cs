@@ -20,6 +20,10 @@ public partial class Idle : Node, IState
 			velocity.Z = Mathf.MoveToward(this.player.Velocity.Z, 0, 6f);
 		}
 
+		if (!this.player.IsOnFloor()) {
+			this.machine.ChangeStateTo("Fall");
+		}
+
 		this.player.Velocity = velocity;
 		this.player.MoveAndSlide();
 	}
