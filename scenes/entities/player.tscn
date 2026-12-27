@@ -5,6 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://d0hnlmuhbse5y" path="res://res/crosshair.png" id="2_ss7kx"]
 [ext_resource type="Script" uid="uid://bvh5jl0ospmi4" path="res://src/player/Walk.cs" id="3_1ie0h"]
 [ext_resource type="Script" uid="uid://ulyxtt76qe3g" path="res://src/player/Idle.cs" id="3_5u6hq"]
+[ext_resource type="PackedScene" uid="uid://cdj1uvt60jkb6" path="res://scenes/system/DevConsole.tscn" id="3_b6tgf"]
 [ext_resource type="Script" uid="uid://cgcjfh84bbrb2" path="res://src/player/Jump.cs" id="5_5u6hq"]
 [ext_resource type="AudioStream" uid="uid://ldbj4632iv4d" path="res://res/sounds/footstep.wav" id="6_c5rqy"]
 [ext_resource type="Script" uid="uid://duljpvv007x74" path="res://src/player/Fall.cs" id="6_d4qa6"]
@@ -140,6 +141,10 @@ text = "Velocity"
 
 [node name="Inventory" type="SubViewportContainer" parent="HUD/GridContainer/VerticalContainer" unique_id=146042634]
 layout_mode = 2
+
+[node name="DevConsole" parent="HUD" unique_id=1547680452 node_paths=PackedStringArray("player") instance=ExtResource("3_b6tgf")]
+visible = false
+player = NodePath("../..")
 
 [node name="StateMachine" parent="." unique_id=2068737146 node_paths=PackedStringArray("InitialState") instance=ExtResource("2_08t41")]
 InitialState = NodePath("Idle")

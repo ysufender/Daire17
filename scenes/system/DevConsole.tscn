@@ -1,0 +1,43 @@
+[gd_scene format=3 uid="uid://cdj1uvt60jkb6"]
+
+[ext_resource type="Script" uid="uid://ckxmrwsac0kk8" path="res://src/system/DevConsole.cs" id="1_h257c"]
+
+[node name="DevConsole" type="Control" unique_id=1547680452 node_paths=PackedStringArray("CommandLine", "CommandHistory")]
+process_mode = 3
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_h257c")
+CommandLine = NodePath("Splitter/CommandLine")
+CommandHistory = NodePath("Splitter/CommandHistory")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=580575001]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Splitter" type="VSplitContainer" parent="." unique_id=1406679288]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+split_offsets = PackedInt32Array(31)
+split_offset = 31
+
+[node name="CommandLine" type="LineEdit" parent="Splitter" unique_id=88264746]
+layout_mode = 2
+placeholder_text = "Enter command"
+
+[node name="CommandHistory" type="RichTextLabel" parent="Splitter" unique_id=1120205062]
+layout_mode = 2
+resource_access_flags = 1
+fit_content = true

@@ -10,6 +10,12 @@ public partial class GlobalSettings : Node {
 
     private static Memory<Mesh> ItemMeshes = new Mesh[ItemMeshPaths.Length];
 
+#if DEBUG
+    public static bool DebugActive = true;
+#else
+    public static const bool DebugActive = false;
+#endif
+
     private static string GetItemMeshPath(int id) {
         Debug.Assert(id < ItemMeshes.Length);
         return $"res://res/{ItemMeshPaths.Span[id]}";

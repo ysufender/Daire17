@@ -37,6 +37,10 @@ public partial class Player : CharacterBody3D {
 
     public override void _Process(double delta) {
 #if DEBUG
+        FPCamDebug.Visible = GlobalSettings.DebugActive;
+        StateDebug.Visible = GlobalSettings.DebugActive;
+        VelocityDebug.Visible = GlobalSettings.DebugActive;
+
         FPCamDebug.Text = $"Angle: {FPCamera.Rotation.X}";
         StateDebug.Text = $"State: {this.PlayerStateMachine.CurrentState.GetName()}";
         VelocityDebug.Text = $"Velocity: {this.Velocity}";
