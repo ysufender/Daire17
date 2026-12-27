@@ -1,0 +1,752 @@
+[remap]
+
+importer="scene"
+importer_version=1
+type="PackedScene"
+uid="uid://cavw23317glrb"
+path="res://.godot/imported/IndustrialHorror_PS_like.fbx-26926e612cd316722e468241322c2972.scn"
+
+[deps]
+
+source_file="res://res/models/IndustrialHorror_PS_like.fbx"
+dest_files=["res://.godot/imported/IndustrialHorror_PS_like.fbx-26926e612cd316722e468241322c2972.scn"]
+
+[params]
+
+nodes/root_type=""
+nodes/root_name=""
+nodes/root_script=null
+mesh_library/use_node_names_as_mesh_names=false
+mesh_library/create_categories_from_hierarchy=false
+array_mesh/deduplicate_surfaces=true
+nodes/apply_root_scale=true
+nodes/root_scale=1.0
+nodes/import_as_skeleton_bones=false
+nodes/use_name_suffixes=true
+nodes/use_node_type_suffixes=true
+meshes/ensure_tangents=true
+meshes/generate_lods=true
+meshes/create_shadow_meshes=true
+meshes/light_baking=1
+meshes/lightmap_texel_size=0.2
+meshes/force_disable_compression=false
+skins/use_named_skins=true
+animation/import=true
+animation/fps=30
+animation/trimming=true
+animation/remove_immutable_tracks=true
+animation/import_rest_as_RESET=false
+import_script/path=""
+materials/extract=0
+materials/extract_format=0
+materials/extract_path=""
+_subresources={
+"meshes": {
+"Alphalt_Floor": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://res/meshes/Alphalt_Floor.res",
+"save_to_file/path": "uid://34b60n3bwf0t"
+},
+"Bags_1": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://res/meshes/Bags_1.res",
+"save_to_file/path": "uid://bhl0g5l0w380c"
+},
+"Bags_2": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://res/meshes/Bags_2.res",
+"save_to_file/path": "uid://inpwkwpp33kw"
+},
+"Barrel_1": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://res/meshes/Barrel_1.res",
+"save_to_file/path": "uid://be8ys2f24mg5m"
+},
+"Barrel_2": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://res/meshes/Barrel_2.res",
+"save_to_file/path": "uid://2tx7hfvgrjh0"
+},
+"Barrel_3": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://res/meshes/Barrel_3.res",
+"save_to_file/path": "uid://dftokx15guf0e"
+},
+"Box_wide_wood": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://res/meshes/Box_wide_wood.res",
+"save_to_file/path": "uid://dswfqvamq0pdb"
+},
+"Box_wood": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://res/meshes/Box_wood.res",
+"save_to_file/path": "uid://cromxq0guj20b"
+},
+"Bridges_1": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://res/meshes/Bridges_1.res",
+"save_to_file/path": "uid://kx20rjjd33mc"
+},
+"Bridges_2": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://res/meshes/Bridges_2.res",
+"save_to_file/path": "uid://cyrwwqhcsbgnj"
+},
+"Bridges_3": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://res/meshes/Bridges_3.res",
+"save_to_file/path": "uid://qt2rvhmnuirl"
+},
+"Bridges_end": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://res/meshes/Bridges_end.res",
+"save_to_file/path": "uid://ptuh2wllvpsb"
+},
+"Bridges_stairs_1": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://res/meshes/Bridges_stairs_1.res",
+"save_to_file/path": "uid://cnvdwwmlk2p5p"
+},
+"Bridges_stairs_2": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://res/meshes/Bridges_stairs_2.res",
+"save_to_file/path": "uid://c7jlqypdmthi"
+},
+"Bridges_support_1": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://res/meshes/Bridges_support_1.res",
+"save_to_file/path": "uid://cuev7fva2d707"
+},
+"Bridges_support_2": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://res/meshes/Bridges_support_2.res",
+"save_to_file/path": "uid://dywj5dtty7vtx"
+},
+"Bridges_support_3": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://res/meshes/Bridges_support_3.res",
+"save_to_file/path": "uid://b6fabqv3tkrs6"
+},
+"Bridges_turn": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://res/meshes/Bridges_turn.res",
+"save_to_file/path": "uid://c18sbx645ier1"
+},
+"Building_1": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://res/meshes/Building_1.res",
+"save_to_file/path": "uid://7rjip5t1h5n2"
+},
+"Building_10": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://res/meshes/Building_10.res",
+"save_to_file/path": "uid://chxxv1ge0jj3u"
+},
+"Building_11": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://res/meshes/Building_11.res",
+"save_to_file/path": "uid://c3hnuvr77c008"
+},
+"Building_12": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://res/meshes/Building_12.res",
+"save_to_file/path": "uid://blsog3fahmm74"
+},
+"Building_13": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://res/meshes/Building_13.res",
+"save_to_file/path": "uid://cpw241bh7b2ul"
+},
+"Building_2": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://res/meshes/Building_2.res",
+"save_to_file/path": "uid://cm2uqwisw5kw0"
+},
+"Building_3": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://res/meshes/Building_3.res",
+"save_to_file/path": "uid://baojxht85lglo"
+},
+"Building_4": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://res/meshes/Building_4.res",
+"save_to_file/path": "uid://cj1gqgohrxm6u"
+},
+"Building_5": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://res/meshes/Building_5.res",
+"save_to_file/path": "uid://qlwncxm5yy0d"
+},
+"Building_6": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://res/meshes/Building_6.res",
+"save_to_file/path": "uid://vvls086eyeti"
+},
+"Building_7": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://res/meshes/Building_7.res",
+"save_to_file/path": "uid://bbex8tb1spl3u"
+},
+"Building_8": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://res/meshes/Building_8.res",
+"save_to_file/path": "uid://ntnijglb4oo3"
+},
+"Building_9": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://res/meshes/Building_9.res",
+"save_to_file/path": "uid://h8uuiq6m5da4"
+},
+"Cargo_1_close": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://res/meshes/Cargo_1_close.res",
+"save_to_file/path": "uid://e4besttbj56r"
+},
+"Cargo_1_open": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://res/meshes/Cargo_1_open.res",
+"save_to_file/path": "uid://bfwpve07bclcn"
+},
+"Cargo_2_empty": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://res/meshes/Cargo_2_empty.res",
+"save_to_file/path": "uid://b3u8iipnj7m4c"
+},
+"Cargo_2_full": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://res/meshes/Cargo_2_full.res",
+"save_to_file/path": "uid://cbfv32t5aig5f"
+},
+"Concrete_miniwall_long": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://res/meshes/Concrete_miniwall_long.res",
+"save_to_file/path": "uid://cqcf6im2g0lu4"
+},
+"Concrete_miniwall_short": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://res/meshes/Concrete_miniwall_short.res",
+"save_to_file/path": "uid://b3x6o86281yjk"
+},
+"Concrete_stairs": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://res/meshes/Concrete_stairs.res",
+"save_to_file/path": "uid://cylc2ab5pbx3h"
+},
+"Cooling_tower": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://res/meshes/Cooling_tower.res",
+"save_to_file/path": "uid://bneyyqni46xit"
+},
+"Fence_002": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://res/meshes/Fence_002.res",
+"save_to_file/path": "uid://u1sw2q1aua1n"
+},
+"Fence_corner": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://res/meshes/Fence_corner.res",
+"save_to_file/path": "uid://cd5tlqct8j4vq"
+},
+"Fence_long": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://res/meshes/Fence_long.res",
+"save_to_file/path": "uid://b66r53w4ekoex"
+},
+"Fence_short": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://res/meshes/Fence_short.res",
+"save_to_file/path": "uid://bf2kvt1f1c5xd"
+},
+"Generator": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://res/meshes/Generator.res",
+"save_to_file/path": "uid://d0nkmi71ehm0f"
+},
+"Liquid_reservoir_1": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://res/meshes/Liquid_reservoir_1.res",
+"save_to_file/path": "uid://kg8s4ffjsaae"
+},
+"Liquid_reservoir_2": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://res/meshes/Liquid_reservoir_2.res",
+"save_to_file/path": "uid://bixs2bqabbcuq"
+},
+"Mesh_027": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://res/meshes/Mesh_027.res",
+"save_to_file/path": "uid://crua2oft2r57l"
+},
+"Metal_cabinet_1": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://res/meshes/Metal_cabinet_1.res",
+"save_to_file/path": "uid://053iil7bysa2"
+},
+"Metal_cabinet_2": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://res/meshes/Metal_cabinet_2.res",
+"save_to_file/path": "uid://do3lbrdmdr8lx"
+},
+"Palet_single": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://res/meshes/Palet_single.res",
+"save_to_file/path": "uid://cbts7haos7nxk"
+},
+"Palet_stack": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://res/meshes/Palet_stack.res",
+"save_to_file/path": "uid://g3xsupsbnbye"
+},
+"Pipes_arch": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://res/meshes/Pipes_arch.res",
+"save_to_file/path": "uid://m0dchqhro5c2"
+},
+"Pipes_horizontal_long": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://res/meshes/Pipes_horizontal_long.res",
+"save_to_file/path": "uid://dyamglu3e2umg"
+},
+"Pipes_horizontal_short": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://res/meshes/Pipes_horizontal_short.res",
+"save_to_file/path": "uid://ff7q1osj7jml"
+},
+"Pipes_horizontal_turn_1": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://res/meshes/Pipes_horizontal_turn_1.res",
+"save_to_file/path": "uid://cwkm8p7kwonnm"
+},
+"Pipes_horizontal_turn_2": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://res/meshes/Pipes_horizontal_turn_2.res",
+"save_to_file/path": "uid://dyja6y8yki25n"
+},
+"Pipes_out_1_001": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://res/meshes/Pipes_out_1_001.res",
+"save_to_file/path": "uid://dp7p7jldc6wnv"
+},
+"Pipes_out_2": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://res/meshes/Pipes_out_2.res",
+"save_to_file/path": "uid://c7dtte1ivonqw"
+},
+"Pipes_support": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://res/meshes/Pipes_support.res",
+"save_to_file/path": "uid://dl50f8r4d6dwy"
+},
+"Pipes_vertical_long": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://res/meshes/Pipes_vertical_long.res",
+"save_to_file/path": "uid://bxku6mhgfkmsn"
+},
+"Pipes_vertical_short": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://res/meshes/Pipes_vertical_short.res",
+"save_to_file/path": "uid://dhkhv56mdeyno"
+},
+"Pipes_vertical_turn": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://res/meshes/Pipes_vertical_turn.res",
+"save_to_file/path": "uid://dmninnm1jrwkl"
+},
+"Road_long": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://res/meshes/Road_long.res",
+"save_to_file/path": "uid://dvugal5k64b6w"
+},
+"Road_short": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://res/meshes/Road_short.res",
+"save_to_file/path": "uid://cnkc3wolab2tp"
+},
+"Road_turn_1": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://res/meshes/Road_turn_1.res",
+"save_to_file/path": "uid://3s8kne8vkcm1"
+},
+"Road_turn_2": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://res/meshes/Road_turn_2.res",
+"save_to_file/path": "uid://ccfetlqrojln8"
+},
+"Road_turn_3": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://res/meshes/Road_turn_3.res",
+"save_to_file/path": "uid://8gal8l7esgrj"
+},
+"Roadblock": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://res/meshes/Roadblock.res",
+"save_to_file/path": "uid://c6lu5nybq13ps"
+},
+"Ventilation_1": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://res/meshes/Ventilation_1.res",
+"save_to_file/path": "uid://cxgenmlsno83w"
+},
+"Ventilation_2": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://res/meshes/Ventilation_2.res",
+"save_to_file/path": "uid://b5gtgeljuiwmy"
+},
+"Ventilation_2_blades": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://res/meshes/Ventilation_2_blades.res",
+"save_to_file/path": "uid://clwab1dxu1f1p"
+},
+"Ventilation_3": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://res/meshes/Ventilation_3.res",
+"save_to_file/path": "uid://ob6vi6y2j72x"
+},
+"Ventilation_3_blades": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://res/meshes/Ventilation_3_blades.res",
+"save_to_file/path": "uid://bnkf56j1lr2i4"
+},
+"Wall": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://res/meshes/Wall.res",
+"save_to_file/path": "uid://bsrfr4clhem7y"
+},
+"Wall_column": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://res/meshes/Wall_column.res",
+"save_to_file/path": "uid://lh0qcyx3gext"
+},
+"Wall_corner_1": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://res/meshes/Wall_corner_1.res",
+"save_to_file/path": "uid://du8myh718vwxx"
+},
+"Wall_corner_2": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://res/meshes/Wall_corner_2.res",
+"save_to_file/path": "uid://c3skj1xtgt23e"
+},
+"Wall_corner_3": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://res/meshes/Wall_corner_3.res",
+"save_to_file/path": "uid://du0wnnl28tgau"
+}
+}
+}
+fbx/importer=0
+fbx/allow_geometry_helper_nodes=false
+fbx/embedded_image_handling=1
+fbx/naming_version=2

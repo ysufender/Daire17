@@ -71,7 +71,7 @@ StateDebug = NodePath("HUD/GridContainer/VerticalContainer/DebugLabels/StateDebu
 VelocityDebug = NodePath("HUD/GridContainer/VerticalContainer/DebugLabels/VelocityDebug")
 
 [node name="FPCamera" type="Camera3D" parent="." unique_id=1222131414]
-transform = Transform3D(0.9996567, -0.026198989, -1.1637537e-10, 0.026158871, 0.9981261, -0.055317998, 0.0014492756, 0.05529901, 0.9984688, 0, 0.57992136, -0.2782171)
+transform = Transform3D(0.9996566, -0.026198989, -1.1637537e-10, 0.02615887, 0.9981261, -0.055317998, 0.0014492756, 0.05529901, 0.9984688, 0, 0.57992136, -0.2782171)
 fov = 60.0
 
 [node name="FPCameraAnimation" type="AnimationPlayer" parent="FPCamera" unique_id=2064353960]
@@ -88,7 +88,7 @@ transform = Transform3D(0.06, 0, 0, 0, 0.06, 0, 0, 0, 0.06, 0.0015979223, 0.0054
 billboard = 1
 texture = ExtResource("2_ss7kx")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1642896776]
+[node name="BodyMesh" type="MeshInstance3D" parent="." unique_id=1642896776]
 transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0, 5.9604645e-08, 7.450581e-09)
 mesh = SubResource("CapsuleMesh_42nxq")
 
