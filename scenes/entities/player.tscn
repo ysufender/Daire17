@@ -6,11 +6,13 @@
 [ext_resource type="Script" uid="uid://bvh5jl0ospmi4" path="res://src/player/Walk.cs" id="3_1ie0h"]
 [ext_resource type="Script" uid="uid://ulyxtt76qe3g" path="res://src/player/Idle.cs" id="3_5u6hq"]
 [ext_resource type="Script" uid="uid://cgcjfh84bbrb2" path="res://src/player/Jump.cs" id="5_5u6hq"]
+[ext_resource type="AudioStream" uid="uid://ldbj4632iv4d" path="res://res/sounds/footstep.wav" id="6_c5rqy"]
 [ext_resource type="Script" uid="uid://duljpvv007x74" path="res://src/player/Fall.cs" id="6_d4qa6"]
+[ext_resource type="AudioStream" uid="uid://bwxtk715fsolk" path="res://res/sounds/breath.wav" id="9_b6tgf"]
 
 [sub_resource type="Animation" id="Animation_42nxq"]
 resource_name = "HeadBop"
-length = 1.3333367362055928
+length = 1.3333367
 loop_mode = 1
 tracks/0/type = "bezier"
 tracks/0/imported = false
@@ -23,25 +25,38 @@ tracks/0/keys = {
 "points": PackedFloat32Array(0, -0.25, 0, 0.25, 0, 0.026201988, -0.05308962, -0.004366998, 0, 0, 0, -0.055550005, 0.004366998, 0, 0, -0.02617994, -0.05555, 0.004363323, 0, 0, 0, -0.055572778, -0.004363323, 0, 0),
 "times": PackedFloat32Array(0.014762304, 0.33330002, 0.66660005, 0.99990004, 1.3333367)
 }
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../StateMachine/Walk/FootstepSound:playing")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.6666667),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, true]
+}
 
-[sub_resource type="Animation" id="Animation_d4qa6"]
+[sub_resource type="Animation" id="Animation_c5rqy"]
 length = 0.001
-tracks/0/type = "bezier"
+tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath(".:rotation:z")
+tracks/0/path = NodePath("../StateMachine/Walk/FootstepSound:playing")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"handle_modes": PackedInt32Array(0),
-"points": PackedFloat32Array(0.026201988, -0.25, 0, 0.25, 0),
-"times": PackedFloat32Array(0)
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_5u6hq"]
 _data = {
 &"HeadBop": SubResource("Animation_42nxq"),
-&"RESET": SubResource("Animation_d4qa6")
+&"RESET": SubResource("Animation_c5rqy")
 }
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_5u6hq"]
@@ -71,7 +86,7 @@ StateDebug = NodePath("HUD/GridContainer/VerticalContainer/DebugLabels/StateDebu
 VelocityDebug = NodePath("HUD/GridContainer/VerticalContainer/DebugLabels/VelocityDebug")
 
 [node name="FPCamera" type="Camera3D" parent="." unique_id=1222131414]
-transform = Transform3D(0.9996566, -0.026198989, -1.1637537e-10, 0.02615887, 0.9981261, -0.055317998, 0.0014492756, 0.05529901, 0.9984688, 0, 0.57992136, -0.2782171)
+transform = Transform3D(0.9999998, -1.289505e-11, -2.3275074e-10, 0, 0.9984688, -0.055317998, 2.3310762e-10, 0.055317998, 0.9984688, 0, 0.57992136, -0.2782171)
 fov = 60.0
 
 [node name="FPCameraAnimation" type="AnimationPlayer" parent="FPCamera" unique_id=2064353960]
@@ -140,6 +155,10 @@ player = NodePath("../..")
 machine = NodePath("..")
 CameraAnimation = NodePath("../../FPCamera/FPCameraAnimation")
 
+[node name="FootstepSound" type="AudioStreamPlayer" parent="StateMachine/Walk" unique_id=18354791]
+stream = ExtResource("6_c5rqy")
+bus = &"Footstep"
+
 [node name="Jump" type="Node" parent="StateMachine" unique_id=39853715 node_paths=PackedStringArray("player", "machine")]
 script = ExtResource("5_5u6hq")
 player = NodePath("../..")
@@ -149,3 +168,12 @@ machine = NodePath("..")
 script = ExtResource("6_d4qa6")
 player = NodePath("../..")
 machine = NodePath("..")
+
+[node name="BreathingSound" type="AudioStreamPlayer" parent="." unique_id=1915318524]
+stream = ExtResource("9_b6tgf")
+volume_db = -12.615
+autoplay = true
+bus = &"Breathing"
+playback_type = 1
+
+[connection signal="finished" from="BreathingSound" to="BreathingSound" method="play" binds= [0]]

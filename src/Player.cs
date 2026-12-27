@@ -4,7 +4,12 @@ using System;
 using Godot;
 
 public partial class Player : CharacterBody3D {
-	[Export] public float CameraSensitivity = 70.0f;
+	[Export] public float CameraSensitivity = 0.002f;
+    [Export] public float MaxPitch = Mathf.DegToRad(80f);
+    [Export] public float CameraWeight = 10f;
+
+    private float targetYaw;
+    private float targetPitch;
 
 	[Export] private Camera3D FPCamera;
     [Export] private StateMachine PlayerStateMachine;
@@ -23,6 +28,11 @@ public partial class Player : CharacterBody3D {
     public override void _Ready() {
         this.AimMarker.TopLevel = true;
         this.AimMarker.Visible = true;
+
+        Input.MouseMode = Input.MouseModeEnum.Captured;
+
+        targetYaw   = Rotation.Y;
+        targetPitch = FPCamera.Rotation.X;
     }
 
     public override void _Process(double delta) {
@@ -60,29 +70,30 @@ public partial class Player : CharacterBody3D {
         else {
             this.AimMarker.Visible = false;
         }
+
+        float t = 1f - Mathf.Exp(-CameraWeight * (float)delta);
+
+        var rot = this.Rotation;
+        rot.Y = Mathf.LerpAngle(rot.Y, targetYaw, t);
+        this.Rotation = rot;
+
+        var camRot = this.FPCamera.Rotation;
+        camRot.X = Mathf.Lerp(camRot.X, targetPitch, t);
+        this.FPCamera.Rotation = camRot;
     }
 
 	public override void _PhysicsProcess(double delta) {
         this.PlayerStateMachine.UpdateStateMachinePhysics(delta);
 	}
 
-	public override void _UnhandledInput(InputEvent @event) {
-		// Handle FPCamera
-		if (@event is InputEventMouseMotion mouseMotion) {
-			Vector2 relative = mouseMotion.Relative;
+    public override void _UnhandledInput(InputEvent @event) {
+        if (@event is InputEventMouseMotion m && Input.MouseMode == Input.MouseModeEnum.Captured) {
+            targetYaw -= m.Relative.X * CameraSensitivity;
+            targetPitch = Mathf.Clamp(targetPitch - m.Relative.Y * CameraSensitivity, -MaxPitch, MaxPitch);
+        }
 
-			this.RotateY(-relative.X / CameraSensitivity);
-			FPCamera.RotateX(-relative.Y / CameraSensitivity);
-
-            FPCamera.Rotation = new Vector3 {
-                X = Math.Min(Math.Max(FPCamera.Rotation.X, -0.8f), 0.8f),
-                Y = FPCamera.Rotation.Y,
-                Z = FPCamera.Rotation.Z,
-            };
-		}
-
-        this.PlayerStateMachine.InputStateMachine(@event);
-	}
+        PlayerStateMachine.InputStateMachine(@event);
+    }
 
     public void AddItem(int id) {
         ItemView item = GD.Load<PackedScene>("res://scenes/system/ItemView.tscn").Instantiate<ItemView>();

@@ -20,7 +20,12 @@ public partial class Jump : Node, IState
 		velocity += this.player.GetGravity() * (float)delta;
 
 		if (this.player.Velocity.Y < 0) {
-			this.machine.ChangeStateTo("Fall");
+            if (this.player.IsOnFloor()) {
+                this.machine.ChangeStateTo("Idle");
+            }
+            else {
+                this.machine.ChangeStateTo("Fall");
+            }
 		}
 
 		Vector2 inputDir = Input.GetVector("left", "right", "up", "down");
