@@ -1,17 +1,37 @@
-using Godot;
+using System.Diagnostics;
 using System;
 
+using Godot;
+
 public partial class GlobalSettings : Node {
-	// Called when the node enters the scene tree for the first time.
-	public override void _Ready() {
+    private static ReadOnlyMemory<string> ItemMeshPaths = new string[] {
+        "test_obj.obj"
+    };
+
+    private static Memory<Mesh> ItemMeshes = new Mesh[ItemMeshPaths.Length];
+
+    private static string GetItemMeshPath(int id) {
+        Debug.Assert(id < ItemMeshes.Length);
+        return $"res://res/{ItemMeshPaths.Span[id]}";
+    }
+
+    public static Mesh GetItemMesh(int id) {
+        Debug.Assert(id < ItemMeshes.Length);
+        return ItemMeshes.Span[id];
+    }
+
+	public override void _EnterTree() {
+        for (int id = 0; id < ItemMeshPaths.Length; id++) {
+            string meshPath = GetItemMeshPath(id);
+            GD.Print($"[GLOBAL] Loading mesh '{meshPath}'");
+            Mesh mesh = GD.Load<Mesh>(meshPath);
+            ItemMeshes.Span[id] = mesh;
+        }
+
 		Input.MouseMode = Input.MouseModeEnum.Captured;
 	}
 
 	public override void _ExitTree() {
 		Input.MouseMode = Input.MouseModeEnum.Visible; 
-	}
-
-	// Called every frame. 'delta' is the elapsed time since the previous frame.
-	public override void _Process(double delta) {
 	}
 }

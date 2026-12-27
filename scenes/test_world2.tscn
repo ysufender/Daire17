@@ -284,4 +284,4 @@ omni_range = 10.0
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9784833, 0)
 
 [node name="Interactible" parent="." unique_id=657050804 instance=ExtResource("2_xvum5")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.07967651, 1.9105403, -2.1452167)
+transform = Transform3D(2.34, 0, 0, 0, 2.34, 0, 0, 0, 2.34, 0.07967651, 2.7236607, -1.4915994)

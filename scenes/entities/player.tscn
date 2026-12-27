@@ -58,25 +58,27 @@ height = 1.6
 radius = 0.3
 height = 1.6
 
-[node name="Player" type="CharacterBody3D" unique_id=373501112 node_paths=PackedStringArray("FPCamera", "PlayerStateMachine", "AimCast", "AimMarker", "FPCamDebug", "StateDebug", "VelocityDebug")]
+[node name="Player" type="CharacterBody3D" unique_id=373501112 node_paths=PackedStringArray("FPCamera", "PlayerStateMachine", "Inventory", "AimCast", "AimMarker", "FPCamDebug", "StateDebug", "VelocityDebug")]
 collision_mask = 6
 script = ExtResource("1_ucweq")
 FPCamera = NodePath("FPCamera")
 PlayerStateMachine = NodePath("StateMachine")
+Inventory = NodePath("HUD/GridContainer/VerticalContainer/Inventory")
 AimCast = NodePath("FPCamera/LookingDirection")
 AimMarker = NodePath("FPCamera/LookingDirection/Sprite3D")
-FPCamDebug = NodePath("DebugUI/GridContainer/VBoxContainer/FPCamDebug")
-StateDebug = NodePath("DebugUI/GridContainer/VBoxContainer/StateDebug")
-VelocityDebug = NodePath("DebugUI/GridContainer/VBoxContainer/VelocityDebug")
+FPCamDebug = NodePath("HUD/GridContainer/VerticalContainer/DebugLabels/FPCamDebug")
+StateDebug = NodePath("HUD/GridContainer/VerticalContainer/DebugLabels/StateDebug")
+VelocityDebug = NodePath("HUD/GridContainer/VerticalContainer/DebugLabels/VelocityDebug")
 
 [node name="FPCamera" type="Camera3D" parent="." unique_id=1222131414]
-transform = Transform3D(0.99965674, -0.026198989, 0, 0.026158873, 0.9981261, -0.055317998, 0.0014492756, 0.05529901, 0.9984688, 0, 0.57992136, -0.2782171)
+transform = Transform3D(0.9996567, -0.026198989, -1.1637537e-10, 0.026158871, 0.9981261, -0.055317998, 0.0014492756, 0.05529901, 0.9984688, 0, 0.57992136, -0.2782171)
 fov = 60.0
 
 [node name="FPCameraAnimation" type="AnimationPlayer" parent="FPCamera" unique_id=2064353960]
 libraries/ = SubResource("AnimationLibrary_5u6hq")
 
 [node name="LookingDirection" type="RayCast3D" parent="FPCamera" unique_id=2090866359]
+transform = Transform3D(1.175, 0, 0, 0, 1.175, 0, 0, 0, 1.175, 0, 0, 0)
 target_position = Vector3(0, 0, -1)
 collision_mask = 2
 collide_with_areas = true
@@ -95,26 +97,33 @@ shape = SubResource("CapsuleShape3D_vcg8s")
 
 [node name="HUD" type="CanvasLayer" parent="." unique_id=400096214]
 
-[node name="DebugUI" type="CanvasLayer" parent="." unique_id=1391763322]
-
-[node name="GridContainer" type="GridContainer" parent="DebugUI" unique_id=1129995536]
+[node name="GridContainer" type="GridContainer" parent="HUD" unique_id=1129995536]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-columns = 8
+columns = 2
 
-[node name="VBoxContainer" type="VBoxContainer" parent="DebugUI/GridContainer" unique_id=1893428687]
+[node name="VerticalContainer" type="VBoxContainer" parent="HUD/GridContainer" unique_id=1893428687]
 layout_mode = 2
 
-[node name="FPCamDebug" type="Label" parent="DebugUI/GridContainer/VBoxContainer" unique_id=1120827906]
+[node name="DebugLabels" type="VBoxContainer" parent="HUD/GridContainer/VerticalContainer" unique_id=1196558656]
 layout_mode = 2
 
-[node name="StateDebug" type="Label" parent="DebugUI/GridContainer/VBoxContainer" unique_id=831965595]
+[node name="FPCamDebug" type="Label" parent="HUD/GridContainer/VerticalContainer/DebugLabels" unique_id=1120827906]
 layout_mode = 2
+text = "Camera"
 
-[node name="VelocityDebug" type="Label" parent="DebugUI/GridContainer/VBoxContainer" unique_id=1373668834]
+[node name="StateDebug" type="Label" parent="HUD/GridContainer/VerticalContainer/DebugLabels" unique_id=831965595]
+layout_mode = 2
+text = "State"
+
+[node name="VelocityDebug" type="Label" parent="HUD/GridContainer/VerticalContainer/DebugLabels" unique_id=1373668834]
+layout_mode = 2
+text = "Velocity"
+
+[node name="Inventory" type="SubViewportContainer" parent="HUD/GridContainer/VerticalContainer" unique_id=146042634]
 layout_mode = 2
 
 [node name="StateMachine" parent="." unique_id=2068737146 node_paths=PackedStringArray("InitialState") instance=ExtResource("2_08t41")]

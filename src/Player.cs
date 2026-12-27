@@ -8,6 +8,7 @@ public partial class Player : CharacterBody3D {
 
 	[Export] private Camera3D FPCamera;
     [Export] private StateMachine PlayerStateMachine;
+    [Export] private SubViewportContainer Inventory;
 
     [Export] private RayCast3D AimCast;
     [Export] private Node3D AimMarker;
@@ -48,7 +49,7 @@ public partial class Player : CharacterBody3D {
 
 
             if (Input.IsActionJustPressed("interact")) {
-                if (this.AimCast.GetCollider() is Node3D interactibleBody && interactibleBody.GetParent() is Interactible interactible) {
+                if (this.AimCast.GetCollider() is Interactible interactible) {
                     interactible.InteractionRequest(this);
                 }
                 else {
@@ -84,6 +85,8 @@ public partial class Player : CharacterBody3D {
 	}
 
     public void AddItem(int id) {
-        GD.Print($"Added item {id}");
+        ItemView item = GD.Load<PackedScene>("res://scenes/system/ItemView.tscn").Instantiate<ItemView>();
+        item.Init(id);
+        this.Inventory.AddChild(item);
     }
 }

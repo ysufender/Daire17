@@ -2,6 +2,7 @@ using System.Diagnostics;
 
 using Godot;
 
+[GlobalClass]
 public sealed partial class StateMachine : Node {
 	[Export] private Node InitialState;
 

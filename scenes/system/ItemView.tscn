@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://mhd8d3gup8vv"]
+
+[ext_resource type="Script" uid="uid://dv3csivha8cna" path="res://src/system/ItemView.cs" id="1_nw23x"]
+
+[node name="ItemView" type="SubViewport" unique_id=402997702 node_paths=PackedStringArray("mesh", "camera")]
+script = ExtResource("1_nw23x")
+mesh = NodePath("MeshInstance3D")
+camera = NodePath("Camera3D")
+previewSize = 0.25
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1068024809]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1654603359]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1.3102124)
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=663180447]
+transform = Transform3D(0.9659258, 0.0669873, -0.25, 0, 0.9659258, 0.25881904, 0.25881904, -0.25, 0.93301266, 0, 0, 0)
